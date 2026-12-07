@@ -1,0 +1,7 @@
+node_modules
+dist
+.kotlin-runner-tmp
+kotlin-libs/*.jar
+.claude/settings.local.json
+.env*
+*.log
