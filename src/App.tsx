@@ -68,7 +68,7 @@ const router = createBrowserRouter([
       { path: '*', element: <NotFound /> },
     ],
   },
-])
+], { basename: import.meta.env.BASE_URL.replace(/\/$/, '') || '/' })
 
 export function App() {
   const hydrated = useStore((s) => s.hydrated)

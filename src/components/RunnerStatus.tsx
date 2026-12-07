@@ -1,12 +1,19 @@
 import { CheckCircle2, Cpu, RefreshCw, TriangleAlert } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { useRunnerStatus } from '@/lib/useRunnerStatus'
+import { HOSTED } from '@/lib/kotlin'
 import { Badge, Button } from './ui'
 
 /** Compact runner indicator with an honest explanation when Kotlin can't be executed. */
 export function RunnerStatusBar({ needsCoroutines }: { needsCoroutines?: boolean }) {
   const { status, checking, refresh } = useRunnerStatus()
   if (!status) return <div className="text-xs text-muted">Checking local Kotlin toolchain…</div>
+  if (HOSTED)
+    return (
+      <Notice>
+        <b>Hosted version:</b> you can read, edit and check code here, but executing Kotlin needs the local version. Clone the repo and run <code>npm run dev</code> (see <a className="underline" href="https://github.com/DGOSalazar/android-senior-engineering-academy/blob/main/RUNNING.md" target="_blank" rel="noreferrer">RUNNING.md</a>). Nothing is simulated.
+      </Notice>
+    )
   if (!status.reachable)
     return (
       <Notice>

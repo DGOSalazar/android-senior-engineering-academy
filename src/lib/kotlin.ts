@@ -19,9 +19,13 @@ export interface RunResponse {
   runMs?: number
 }
 
+/** True on the static GitHub Pages build, where no local Kotlin runner exists. */
+export const HOSTED = import.meta.env.VITE_HOSTED === '1'
+
 export const UNREACHABLE: RunnerStatus = { available: false, kotlinc: null, java: null, kotlinVersion: null, libs: [], hasCoroutines: false }
 
 export async function fetchRunnerStatus(refresh = false): Promise<RunnerStatus & { reachable: boolean }> {
+  if (HOSTED) return { ...UNREACHABLE, reachable: false }
   try {
     const r = await fetch(`/api/kotlin/status${refresh ? '?refresh=1' : ''}`)
     if (!r.ok) return { ...UNREACHABLE, reachable: false }
@@ -32,6 +36,8 @@ export async function fetchRunnerStatus(refresh = false): Promise<RunnerStatus &
 }
 
 export async function runKotlin(code: string, stdin = ''): Promise<RunResponse> {
+  if (HOSTED)
+    return { ok: false, phase: 'unavailable', stdout: '', stderr: 'This is the hosted (static) version, so Kotlin code cannot be executed here. Clone the repo and run "npm run dev" to execute code locally (see RUNNING.md).', exitCode: null, timedOut: false }
   try {
     const r = await fetch('/api/kotlin/run', {
       method: 'POST',

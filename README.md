@@ -3,6 +3,8 @@
 A local-first, interactive study app for Senior Android Engineer interviews.
 No accounts, no backend, no cloud: all progress lives in your browser (IndexedDB) and Kotlin code runs on your own machine.
 
+**Live demo:** https://dgosalazar.github.io/android-senior-engineering-academy/ (read-only for Kotlin execution). See [RUNNING.md](RUNNING.md) to run it locally with the Kotlin runner.
+
 ## What's inside
 
 | Area | Content |
